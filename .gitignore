@@ -20,3 +20,8 @@ ios/LumaLink/Info.plist
 *.mobileprovision
 *.p12
 .DS_Store
+
+ios/.build/
+ios/.swiftpm/
+ios/xtool/
+ios/.xtool-tmp/

@@ -74,7 +74,7 @@ luma-link --device /dev/video10
 
 ## Install the iPhone companion
 
-You need a **Mac with Xcode**, an Apple development signing team (a personal team can be used for development), and an iPhone running iOS 16 or later. A Linux machine cannot compile or sign this native iOS app using Apple's supported toolchain.
+You need a **Mac with Xcode**, an Apple development signing team (a personal team can be used for development), and an iPhone running iOS 16 or later. Alternatively, Linux can cross-compile this app with xtool and its Darwin SDK; see below.
 
 On the Mac:
 
@@ -92,6 +92,20 @@ open LumaLink.xcodeproj
 5. Choose a lens and enable the virtual webcam from the laptop.
 
 Pairing pins this session's TLS certificate from the QR; it does not install a root certificate or bypass a mismatched pin. Restarting the Linux receiver creates a new session identity and requires pairing again. Clicking **Disconnect & create a new pairing code** revokes the current token. Pairing secrets remain in memory and are not committed or logged.
+
+### Build locally on Linux with xtool
+
+The `ios/Package.swift`, `ios/xtool.yml`, and `ios/Xtool-Info.plist` files use the same camera source as the Xcode project. Install [xtool and its Darwin SDK](https://xtool.sh/documentation/xtool/installation-linux/) first. Installing xtool alone does not install the Apple SDK.
+
+```bash
+swift sdk list  # should include darwin
+cd ios
+xtool dev build --configuration release --ipa
+```
+
+xtool writes its app/IPA output under `ios/xtool/`. The build command above does not request Apple account login or signing; import the IPA into iLoader for signing and installation. To create the SDK from an Xcode archive you already downloaded, use `xtool sdk install /path/to/Xcode.xip`.
+
+Local environment checked on 2026-12-19: xtool 1.21.0 is installed, but `xtool sdk status` reports **Not installed**. The Swift package manifest validates; a local cross-build is not yet verified.
 
 ### Build an IPA for iLoader without owning a Mac
 
