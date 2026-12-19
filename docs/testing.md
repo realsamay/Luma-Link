@@ -31,4 +31,13 @@ Physical status: **not tested**. No iPhone or Mac is attached to this Linux deve
 - Chromium browser smoke test → **passed**: desktop/mobile layout, QR rendering, certificate-pinned TLS connection from a simulated phone, JPEG preview, lens acknowledgement, capture pause, disconnect, and no JavaScript errors.
 - Python wheel build → **passed**. Artifact: `dist/luma_link-0.1.0-py3-none-any.whl` (local build output, ignored by Git).
 - Virtual-camera frame conversion/mirroring/privacy were checked with a fake camera backend, not a kernel device.
-- macOS CI and physical-device checklist remain pending.
+- macOS CI subsequently passed both the simulator and ARM64 device builds. The physical-device checklist remains pending.
+
+## GitHub build verification — 2026-12-19
+
+- [Linux tests and iOS simulator build](https://github.com/realsamay/Luma-Link/actions/runs/50478019296): **passed**.
+- [ARM64 device IPA packaging](https://github.com/realsamay/Luma-Link/actions/runs/50478019334): **passed**.
+- Downloaded IPA inspected locally: ZIP integrity passes; executable is ARM64 Mach-O with iOS device platform; camera and local-network usage descriptions and `lumalink` URL scheme are present.
+- The initial package metadata used XcodeGen's default version label; the project now explicitly takes its version from `MARKETING_VERSION`.
+- xtool 1.21.0 is installed locally, but its Darwin SDK is not installed. The added SwiftPM manifest validates; local cross-compilation remains unverified.
+- No physical installation, camera capture, or iLoader signing result is claimed.

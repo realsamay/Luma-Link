@@ -21,7 +21,7 @@ A local iPhone camera companion, a calm Linux camera console, and a virtual webc
 - `v4l2loopback` output through `pyvirtualcam`: stable **1920×1080 at 30 fps**, letterboxed as needed. 4K refers to incoming capture/preview, not virtual-camera output.
 - Optional native desktop window through pywebview, or the same console in your browser.
 
-**This is an initial implementation, not a hardware-certified Continuity Camera replacement.** Linux integration is tested with a simulated phone. iPhone source needs an Xcode build and physical-device testing. It is not yet distributed through the App Store or TestFlight.
+**This is an initial implementation, not a hardware-certified Continuity Camera replacement.** Linux integration is tested with a simulated phone. The iPhone app passes simulator and ARM64 device builds in GitHub Actions; physical-device testing is still pending. It is not yet distributed through the App Store or TestFlight.
 
 ## Start on Linux
 
@@ -74,7 +74,7 @@ luma-link --device /dev/video10
 
 ## Install the iPhone companion
 
-You need a **Mac with Xcode**, an Apple development signing team (a personal team can be used for development), and an iPhone running iOS 16 or later. Alternatively, Linux can cross-compile this app with xtool and its Darwin SDK; see below.
+For installation directly from Xcode, you need a **Mac with Xcode**, an Apple development signing team (a personal team can be used for development), and an iPhone running iOS 16 or later. For iLoader, use the IPA build instructions below instead. Alternatively, Linux can cross-compile this app with xtool and its Darwin SDK; see below.
 
 On the Mac:
 
@@ -117,7 +117,7 @@ The repository includes **Build iPhone IPA**, a GitHub Actions workflow that bui
 4. Import that file in [iLoader](https://iloader.app/) and follow its signing and installation prompts. Enter Apple credentials only into your own sideloading tool, never GitHub workflow files.
 5. Open Luma Link on the iPhone and pair it with the running Linux console.
 
-This workflow has been prepared but **has not run yet**. There is currently no verified IPA. A successful Apple SDK build and a successful physical install must still be confirmed.
+The workflow has successfully compiled and packaged a physical-device IPA. Package integrity, ARM64 iOS platform, camera/LAN usage descriptions, and pairing URL scheme have been verified. Signing, physical installation, and streaming on an actual iPhone still need testing.
 
 If you have a Mac with Xcode and XcodeGen, `./scripts/build-iphone.sh ~/Downloads` builds the IPA directly into that Mac's Downloads folder.
 
@@ -153,7 +153,7 @@ See [architecture and protocol](docs/architecture.md) and [hardware acceptance c
 
 ## Publish to your GitHub repository
 
-The project is already tracked locally on `main`. Once you create an empty repository, add it and push:
+The project is published at [realsamay/Luma-Link](https://github.com/realsamay/Luma-Link). For a separate fork or repository, add its remote and push:
 
 ```bash
 git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git

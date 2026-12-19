@@ -16,6 +16,8 @@ targets:
       path: LumaLink/Info.plist
       properties:
         CFBundleDisplayName: Luma Link
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSCameraUsageDescription: Luma Link uses your camera as a webcam for your Linux laptop.
         NSLocalNetworkUsageDescription: Luma Link streams your camera directly to your Linux laptop on your local network.
         NSAppTransportSecurity:
@@ -28,6 +30,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.lumalink.iphone
+        TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: 1
