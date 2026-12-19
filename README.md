@@ -93,6 +93,20 @@ open LumaLink.xcodeproj
 
 Pairing pins this session's TLS certificate from the QR; it does not install a root certificate or bypass a mismatched pin. Restarting the Linux receiver creates a new session identity and requires pairing again. Clicking **Disconnect & create a new pairing code** revokes the current token. Pairing secrets remain in memory and are not committed or logged.
 
+### Build an IPA for iLoader without owning a Mac
+
+The repository includes **Build iPhone IPA**, a GitHub Actions workflow that builds on a hosted Mac. It produces a physical-device ARM64 IPA, not a simulator app. No Apple signing certificate is needed in CI; your sideloading tool performs signing during installation.
+
+1. Push the project to your GitHub repository.
+2. Open **Actions → Build iPhone IPA → Run workflow** (it also runs on relevant pushes to `main`).
+3. After the build succeeds, download the **LumaLink-iphone-unsigned** artifact and unzip it to obtain `LumaLink.ipa`.
+4. Import that file in [iLoader](https://iloader.app/) and follow its signing and installation prompts. Enter Apple credentials only into your own sideloading tool, never GitHub workflow files.
+5. Open Luma Link on the iPhone and pair it with the running Linux console.
+
+This workflow has been prepared but **has not run yet**. There is currently no verified IPA. A successful Apple SDK build and a successful physical install must still be confirmed.
+
+If you have a Mac with Xcode and XcodeGen, `./scripts/build-iphone.sh ~/Downloads` builds the IPA directly into that Mac's Downloads folder.
+
 ## Quality and latency, honestly
 
 This version sends independently compressed **SDR JPEG frames** over a TLS WebSocket. The phone permits one frame in flight and waits for the receiver's decode acknowledgement before sending another. Capture discards frames while busy; preview and virtual-camera consumers retain only their latest frame. This bounds application buffering, but TCP retransmissions, encoding, network round trips, device temperature, and competing traffic can still cause latency or jitter.

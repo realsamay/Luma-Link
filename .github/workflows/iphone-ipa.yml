@@ -1,0 +1,28 @@
+name: Build iPhone IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'scripts/build-iphone.sh'
+      - '.github/workflows/iphone-ipa.yml'
+permissions:
+  contents: read
+jobs:
+  device-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Build for physical iPhones and package IPA
+        run: ./scripts/build-iphone.sh
+      - name: Upload unsigned device IPA for sideloading
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumaLink-iphone-unsigned
+          path: dist/ios/LumaLink.ipa
+          if-no-files-found: error
+          retention-days: 14
