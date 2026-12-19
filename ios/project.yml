@@ -1,0 +1,33 @@
+name: LumaLink
+options:
+  bundleIdPrefix: app.lumalink
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  LumaLink:
+    type: application
+    platform: iOS
+    sources: [LumaLink]
+    info:
+      path: LumaLink/Info.plist
+      properties:
+        CFBundleDisplayName: Luma Link
+        NSCameraUsageDescription: Luma Link uses your camera as a webcam for your Linux laptop.
+        NSLocalNetworkUsageDescription: Luma Link streams your camera directly to your Linux laptop on your local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: app.lumalink.pair
+            CFBundleURLSchemes: [lumalink]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lumalink.iphone
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1

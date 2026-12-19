@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Luma Link — Camera studio</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="rail">
+      <a class="brandmark" href="/" aria-label="Luma Link home"
+        ><img src="/icon.svg" alt="" /></a
+      ><button
+        class="rail-button selected"
+        id="studioNav"
+        aria-label="Camera studio"
+        title="Camera studio"
+      >
+        ▣</button
+      ><button
+        class="rail-button"
+        id="pairNav"
+        aria-label="Pair iPhone"
+        title="Pair iPhone"
+      >
+        ⌁
+      </button>
+      <div class="rail-bottom">
+        <button
+          class="rail-button"
+          id="helpNav"
+          aria-label="Setup guide"
+          title="Setup guide"
+        >
+          ?</button
+        ><span class="version">0.1</span>
+      </div>
+    </aside>
+    <div class="shell">
+      <header>
+        <div class="wordmark">
+          luma<span>link</span><small>FOR LINUX</small>
+        </div>
+        <div class="header-right">
+          <span class="local-label"
+            ><span class="tiny-dot"></span> Local. Private. Yours.</span
+          ><button class="button subtle" id="pairButton">
+            ⌁ &nbsp; Pair iPhone
+          </button>
+        </div>
+      </header>
+      <main>
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">YOUR CAMERA, UNTETHERED</div>
+            <h1>Camera studio<span>.</span></h1>
+            <p>A little more iPhone. A whole new perspective.</p>
+          </div>
+          <span class="connection-pill" id="connectionBadge"
+            ><i></i><span>Waiting for iPhone</span></span
+          >
+        </div>
+        <div class="workspace">
+          <section class="viewer-column" aria-label="Camera preview">
+            <div class="preview" id="preview">
+              <div class="preview-top">
+                <span class="preview-tag"
+                  ><i id="liveDot"></i
+                  ><span id="previewLabel">PREVIEW</span></span
+                ><span class="preview-tag" id="formatLabel">1080p / 30</span>
+              </div>
+              <img id="video" alt="Live iPhone camera preview" hidden />
+              <div class="grid-overlay" id="grid" hidden></div>
+              <div class="empty-state" id="emptyState">
+                <div class="orbit">
+                  <div class="orbit-inner">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                      <rect x="20" y="8" width="25" height="47" rx="7" />
+                      <path d="M29 14h7M29 49h7" />
+                      <circle cx="32" cy="32" r="6" />
+                    </svg>
+                  </div>
+                  <span class="orbit-spark">+</span>
+                </div>
+                <div class="eyebrow">GOOD THINGS CONNECT</div>
+                <h2>Your best camera.<br />Now on your Linux.</h2>
+                <p>
+                  Pair your iPhone to bring a fresh<br />perspective to your
+                  everyday calls.
+                </p>
+                <button class="button primary" id="connectButton">
+                  Connect your iPhone <span>↗</span></button
+                ><span class="same-network"
+                  >On the same Wi‑Fi. Always local.</span
+                >
+              </div>
+              <div class="preview-bottom">
+                <span id="deviceLabel">NO CAMERA CONNECTED</span>
+                <div class="preview-tools">
+                  <button
+                    id="gridButton"
+                    aria-label="Toggle composition grid"
+                    aria-pressed="false"
+                    title="Composition grid"
+                  >
+                    ▦</button
+                  ><button
+                    id="mirrorButton"
+                    aria-label="Mirror preview and webcam"
+                    aria-pressed="false"
+                    title="Mirror preview and webcam"
+                  >
+                    ↔</button
+                  ><button
+                    id="fullscreenButton"
+                    aria-label="Fullscreen preview"
+                    title="Fullscreen"
+                  >
+                    ⛶
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="telemetry">
+              <div>
+                <span class="metric-title">RECEIVED FPS</span
+                ><strong id="fpsMetric">—<small> fps</small></strong>
+              </div>
+              <div>
+                <span class="metric-title">INCOMING DATA</span
+                ><strong id="bitrateMetric">—<small> Mbps</small></strong>
+              </div>
+              <div>
+                <span class="metric-title">FRAME AGE</span
+                ><strong id="ageMetric">—<small> ms</small></strong>
+              </div>
+              <div class="transport">
+                <span class="wifi-icon">◉</span>
+                <div>
+                  <b>Direct Wi‑Fi</b><span>Encrypted on your network</span>
+                </div>
+              </div>
+            </div>
+            <div class="output-card">
+              <div class="output-icon">▣</div>
+              <div>
+                <h3>Meet your new webcam</h3>
+                <p id="outputDescription">
+                  Send your iPhone camera to OBS, Zoom, and more.
+                </p>
+              </div>
+              <button class="button" id="virtualButton">
+                Enable webcam <span>↗</span>
+              </button>
+            </div>
+            <p class="footnote">
+              Made for your desk. Ready for a different angle. <span>✳</span>
+            </p>
+          </section>
+          <aside class="controls">
+            <div class="panel-heading">
+              <h2>Camera controls</h2>
+              <span>⌘</span>
+            </div>
+            <fieldset id="cameraControls" disabled>
+              <section class="control-section">
+                <div class="section-label">LENS <span>01</span></div>
+                <div class="lens-grid" id="lensGrid">
+                  <button data-lens="ultrawide" class="lens">
+                    <strong>0.5<span>×</span></strong
+                    ><small>Ultra wide</small></button
+                  ><button data-lens="wide" class="lens active">
+                    <strong>1<span>×</span></strong
+                    ><small>Wide</small></button
+                  ><button data-lens="telephoto" class="lens">
+                    <strong>⌕</strong><small>Telephoto</small></button
+                  ><button data-lens="front" class="lens">
+                    <strong>↻</strong><small>Front</small>
+                  </button>
+                </div>
+                <p class="control-note" id="lensNote">
+                  Available lenses appear after pairing.
+                </p>
+              </section>
+              <section class="control-section">
+                <div class="section-label">STREAM QUALITY <span>02</span></div>
+                <label for="resolution">Resolution</label
+                ><select id="resolution">
+                  <option value="720p">720p · Light on your network</option>
+                  <option value="1080p" selected>1080p · Full HD</option>
+                  <option value="4k">4K · High bandwidth</option></select
+                ><label>Frame rate</label>
+                <div class="segmented" id="fpsControls">
+                  <button data-fps="24">24 fps</button
+                  ><button data-fps="30" class="active">30 fps</button>
+                </div>
+                <div class="range-heading">
+                  <label for="quality">JPEG quality</label
+                  ><output id="qualityValue">85%</output>
+                </div>
+                <input
+                  id="quality"
+                  type="range"
+                  min="40"
+                  max="95"
+                  value="85"
+                  step="5"
+                />
+                <div class="range-labels">
+                  <span>Less bandwidth</span><span>More detail</span>
+                </div>
+              </section>
+              <section class="control-section">
+                <div class="section-label">FINE TUNE <span>03</span></div>
+                <div class="range-heading">
+                  <label for="exposure">Exposure compensation</label
+                  ><output id="exposureValue">0 EV</output>
+                </div>
+                <input
+                  id="exposure"
+                  type="range"
+                  min="-2"
+                  max="2"
+                  step="0.1"
+                  value="0"
+                />
+                <div class="range-labels"><span>−2</span><span>+2</span></div>
+                <label class="switch-row"
+                  ><span
+                    >Camera light<small>Use the rear camera torch</small></span
+                  ><input type="checkbox" id="torch" role="switch"
+                /></label>
+              </section>
+              <button id="pauseButton" class="button pause">
+                Ⅱ &nbsp; Pause camera
+              </button>
+            </fieldset>
+            <div class="control-footer">
+              <span class="tiny-dot"></span
+              ><span id="controlStatus">Ready when you are</span>
+            </div>
+          </aside>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+      </main>
+      <footer>
+        <span
+          >LUMA LINK <span class="footer-dot">/</span> A NEW POINT OF VIEW</span
+        ><span>Native iPhone camera · Linux at heart</span>
+      </footer>
+    </div>
+    <dialog id="pairDialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close pairing">×</button>
+      </form>
+      <div class="eyebrow">BETTER TOGETHER</div>
+      <h2>Make the connection.</h2>
+      <p>
+        Install the Luma Link iPhone companion, then scan<br />this code with
+        your iPhone’s Camera app.
+      </p>
+      <div class="qr-wrap">
+        <img
+          id="pairQr"
+          alt="Pairing QR code for this laptop"
+          width="226"
+          height="226"
+        />
+      </div>
+      <div class="pair-address" id="pairAddress"></div>
+      <ol>
+        <li>Connect both devices to the same Wi‑Fi.</li>
+        <li>Scan the code and open Luma Link.</li>
+        <li>Allow camera and local network access.</li>
+      </ol>
+      <button id="copyPair" class="button full">Copy pairing link</button>
+      <p class="dialog-note">
+        Pairing is valid for this session. Only share with your iPhone.<br />The
+        QR securely identifies this laptop.
+      </p>
+      <button id="unpairButton" class="text-button">
+        Disconnect & create a new pairing code
+      </button>
+    </dialog>
+    <dialog id="helpDialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close setup guide">×</button>
+      </form>
+      <div class="eyebrow">A FEW THINGS TO KNOW</div>
+      <h2>Your desk, connected.</h2>
+      <div class="help-item">
+        <b>01 / Install the companion</b>
+        <p>
+          Build the included iOS app with Xcode on a Mac and install it on your
+          iPhone. Then scan the pairing code. Keep the app open while streaming.
+        </p>
+      </div>
+      <div class="help-item">
+        <b>02 / Enable a Linux webcam</b>
+        <p>
+          Install v4l2loopback for your distribution, then load a camera device:
+        </p>
+        <code
+          >sudo modprobe v4l2loopback video_nr=10 card_label="Luma Link"
+          exclusive_caps=1</code
+        >
+        <p>
+          Enable webcam here, then select “Luma Link” in your calling app.
+          Output stays at 1080p / 30 fps.
+        </p>
+      </div>
+      <div class="help-item">
+        <b>03 / Get a smoother picture</b>
+        <p>
+          Use a strong 5 GHz or 6 GHz Wi‑Fi connection. Reduce resolution or
+          JPEG quality if frames arrive slowly. Frame age measures time since
+          the laptop received a frame, not end-to-end latency.
+        </p>
+      </div>
+      <p class="dialog-note">
+        Preview release · Video only · JPEG transport<br />4K capture depends on
+        the iPhone lens. No Bluetooth video.
+      </p>
+    </dialog>
+  </body>
+</html>

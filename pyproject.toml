@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luma-link"
+version = "0.1.0"
+description = "An iPhone camera console and virtual webcam for Linux"
+requires-python = ">=3.11"
+dependencies = ["aiohttp>=3.11,<4", "Pillow>=11,<13", "numpy>=2,<3", "cryptography>=44", "qrcode>=8,<9", "pyvirtualcam>=0.14,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.25", "pytest-aiohttp>=1", "ruff>=0.9", "playwright>=1.50"]
+desktop = ["pywebview>=5"]
+
+[project.scripts]
+luma-link = "lumalink.__main__:main"
+
+[tool.setuptools.package-data]
+lumalink = ["web/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+
+[tool.setuptools.packages.find]
+include = ["lumalink*"]
