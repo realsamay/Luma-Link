@@ -29,7 +29,7 @@ test -f "$app_path/LumaLink"
 # Refuse to package a simulator build accidentally.
 platform="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$app_path/Info.plist")"
 [[ "$platform" == iPhoneOS ]]
-lipo -verify_arch arm64 "$app_path/LumaLink"
+lipo "$app_path/LumaLink" -verify_arch arm64
 mkdir -p "$staging_dir/package/Payload"
 ditto "$app_path" "$staging_dir/package/Payload/LumaLink.app"
 ditto -c -k --keepParent "$staging_dir/package/Payload" "$output_dir/LumaLink.ipa"
